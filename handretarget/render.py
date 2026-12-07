@@ -2,12 +2,13 @@
 
 Pinocchio reads the visual geometry from the URDF and places it with the forward
 kinematics. The meshes are glTF binary (.glb) files with several parts each, which I
-read myself (load_glb), because the mesh loader dropped some of the parts.
+read myself (load_glb), because Pinocchio's mesh loader
+did not load the parts correctly for these files.
 """
 import json
+import pathlib
 import struct
 import warnings
-import pathlib
 
 import matplotlib
 matplotlib.use("Agg")
@@ -15,6 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pinocchio as pin  # noqa: E402
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # noqa: E402
+
 
 def load_glb(path):
     """Vertices (n x 3) and triangles (m x 3) of every part of a .glb file.
