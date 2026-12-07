@@ -141,6 +141,22 @@ Python 3.10 or newer.
     python scripts/make_figures.py     # results table, docs/poses.png, docs/playback.gif
     python scripts/view_meshcat.py     # playback in the browser (meshcat)
 
+### On Windows
+
+PyPI has no Windows wheel for `pin`, so `pip install -r requirements.txt` tries to
+build Pinocchio and fails. What worked for me is a conda-forge environment (I tested
+with Pinocchio 4.1.0):
+
+    winget install mamba.micromamba
+    micromamba create -n hand -c conda-forge python=3.12 pinocchio numpy matplotlib imageio pytest
+    micromamba activate hand
+    pip install meshcat
+
+Then run `fetch_model.py`, the tests and the scripts as above, but skip
+`pip install -r requirements.txt`. The environment's `Library\bin` folders must be on
+`PATH`. Activating the environment should do that. If you run its `python.exe`
+directly without them, the tests crash with a DLL error on the first matrix multiply.
+
 ## Credits and licences
 
 - My code in this repository: MIT, see [LICENSE](LICENSE).
