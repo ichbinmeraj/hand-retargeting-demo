@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from handretarget.collision import CollisionCheck  # noqa: E402
 from handretarget.human_hand import HumanHand  # noqa: E402
 from handretarget.poses import POSES, blend  # noqa: E402
 from handretarget.render import HandRenderer, figure  # noqa: E402
@@ -26,15 +27,19 @@ def thumb_gaps(tips):
 
 def table(hand, retarget):
     human = HumanHand()
-    print("| pose | human hand | joint mapping | fingertip IK | IK steps | stopped |")
-    print("|---|---|---|---|---|---|")
+    check = CollisionCheck(hand)
+    print("| pose | human hand | joint mapping | fingertip IK | IK steps | stopped "
+          "| mesh overlap, thumb-index (mm) |")
+    print("|---|---|---|---|---|---|---|")
     for name, angles in POSES.items():
         result = retarget(angles)
         cells = [thumb_gaps(human.fingertips(angles)),
                  thumb_gaps(hand.fingertips(joint_mapping(hand, angles))),
                  thumb_gaps(hand.fingertips(result.u))]
         text = [" / ".join(f"{g:.1f}" for g in c) for c in cells]
-        print(f"| {name} | {text[0]} | {text[1]} | {text[2]} | {result.steps} | {result.stopped} |")
+        overlap = check.overlap(result.u, "thumb_distal", "index_intermediate") * 1000
+        print(f"| {name} | {text[0]} | {text[1]} | {text[2]} | {result.steps} "
+              f"| {result.stopped} | {overlap:.1f} |")
 
 
 def poses_image(hand, retarget, renderer):
