@@ -29,3 +29,19 @@ def test_jacobian_matches_finite_differences(hand):
         du[k] = h
         numeric = (hand.fingertips(u + du) - hand.fingertips(u - du)) / (2 * h)
         assert np.allclose(J[:, :, k], numeric, atol=1e-6)
+
+
+def test_coupling_matches_pinocchio_mimic(hand):
+    # Pinocchio can read <mimic> itself. My q = A u + b must give the same fingertips.
+    import pinocchio as pin
+    model = pin.buildModelFromUrdf(hand.urdf_path, mimic=True)
+    data = model.createData()
+    assert model.nq == len(hand.motor_names)
+    u = np.random.default_rng(2).uniform(hand.u_min, hand.u_max)
+    q = np.zeros(model.nq)
+    for k, name in enumerate(hand.motor_names):
+        q[model.idx_qs[model.getJointId(name)]] = u[k]
+    pin.framesForwardKinematics(model, data, q)
+    tips = np.array([data.oMf[model.getFrameId(f + "_tip")].translation
+                     for f in ("thumb", "index", "middle", "ring", "pinky")])
+    assert np.allclose(tips, hand.fingertips(u), atol=1e-9)

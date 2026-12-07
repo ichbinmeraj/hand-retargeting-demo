@@ -1,4 +1,4 @@
-pin>=3.0
+pin>=3.4
 numpy
 matplotlib
 meshcat
