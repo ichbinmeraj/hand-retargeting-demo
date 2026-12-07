@@ -148,13 +148,19 @@ build Pinocchio and fails. What worked for me is a conda-forge environment (I te
 with Pinocchio 4.1.0):
 
     winget install mamba.micromamba
+    # open a new PowerShell, then once:
+    micromamba shell init -s powershell
+    # open another new PowerShell, then:
     micromamba create -n hand -c conda-forge python=3.12 pinocchio numpy matplotlib imageio pytest
     micromamba activate hand
     pip install meshcat
 
 Then run `fetch_model.py`, the tests and the scripts as above, but skip
 `pip install -r requirements.txt`. The environment's `Library\bin` folders must be on
-`PATH`. Activating the environment should do that. If you run its `python.exe`
+`PATH`. Activating the environment does that. Without the `shell init` step,
+`micromamba activate` fails with "Shell not initialized". To use it in the current
+window only, run `micromamba shell hook -s powershell | Out-String | Invoke-Expression`
+instead. If you run its `python.exe`
 directly without them, the tests crash with a DLL error on the first matrix multiply.
 
 ## Credits and licences
