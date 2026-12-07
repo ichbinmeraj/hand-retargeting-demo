@@ -156,12 +156,15 @@ with Pinocchio 4.1.0):
     pip install meshcat
 
 Then run `fetch_model.py`, the tests and the scripts as above, but skip
-`pip install -r requirements.txt`. The environment's `Library\bin` folders must be on
-`PATH`. Activating the environment does that. Without the `shell init` step,
-`micromamba activate` fails with "Shell not initialized". To use it in the current
-window only, run `micromamba shell hook -s powershell | Out-String | Invoke-Expression`
-instead. If you run its `python.exe`
-directly without them, the tests crash with a DLL error on the first matrix multiply.
+`pip install -r requirements.txt`.
+
+Without the `shell init` step, `micromamba activate` fails with "Shell not
+initialized". To use it in the current window only, run
+`micromamba shell hook -s powershell | Out-String | Invoke-Expression` instead.
+
+The environment's `Library\bin` folders must be on `PATH`. Activating the environment
+does that. If you run its `python.exe` directly without them, the tests crash with a
+DLL error on the first matrix multiply.
 
 ## Credits and licences
 
